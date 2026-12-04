@@ -4,7 +4,7 @@
 |---|---|---|
 | Người 1 | Vũ Đức Anh | Ein05 |
 | Người 2 | Trịnh Gia Huy | TrGiaHuy1710-valid |
-| Người 3 | Nguyễn Thành Tâm | |
+| Người 3 | Nguyễn Thành Tâm | ngthanhtamtb |
 
 ## Ai làm phần nào
 

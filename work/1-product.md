@@ -11,12 +11,12 @@
 | Viết một ý trong Sổ hiểu bài và nhờ nhận xét | `07_notebook_entries.csv`; có thể đối chiếu `08_notebook_events.csv`: `so_hieu_bai_reviewed` | `module`, `y_chinh`, `che_do`, `so_lan_nho_nhan_xet` | Cho biết người học đã lưu ý chính và có nhờ Snoop nhận xét; không chắc bản viết thể hiện mức hiểu sâu nếu chưa xem nội dung theo tiêu chí. |
 | Trả lời một bạn học AI | `05_tutor_chat.csv`: tin có `kieu` là `reply` | `kieu`, `dang_tra_loi_loi_ai_ma`, `cau_hoc_vien_viet` | Cho biết người học gửi tin trả lời; cần xem ngữ cảnh để hiểu đó có phải câu trả lời có ý nghĩa hay chỉ là phản hồi ngắn. |
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp): `![](./img/snoop-1.png)`
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png)
 
-**Ví dụ câu hỏi:** “Vì sao cần chia một vấn đề lớn thành các bước nhỏ?”
+**Câu hỏi thật trên app:** *"Theo thầy thì trong phần này nên đánh giá thế nào để sử dụng HITL để giảm thiểu rủi ro lớn nhất khi giao quyền cho agent"*
 
 **Câu trả lời đó có giúp bạn hiểu không, vì sao:**  
-`[Điền theo câu trả lời thật trên app: câu nào giải thích rõ, điều gì vẫn chưa rõ, và bạn có thể tự diễn đạt lại ý đó không.]`
+**Có.** Snoop trả lời đúng trọng tâm cách đặt Human-in-the-Loop (HITL) an toàn gồm 4 cơ chế cụ thể: dựng màn duyệt từ hành động thật của tool kèm nguồn gốc giá trị, tránh "duyệt mù" câu tóm tắt do model tự viết, chốt & lấy hash mô tả hành động trước khi lên màn, và tính gánh nặng duyệt / đặt trần số lần duyệt mỗi ticket; đồng thời dẫn đúng mốc bài giảng Phần 5 (`02:58`–`03:22`) kèm nút nhảy nhanh tới từng đoạn video.
 
 ## Core Action Card (Bước 2)
 
@@ -34,4 +34,4 @@
 > Với người học Preclass, core action **chuẩn bị và xử lý nội dung bài học** thường xảy ra **theo nhịp học hoặc trước buổi học**, vì người học cần chuẩn bị cho từng nội dung/buổi lớp chứ không nhất thiết cần mở app mỗi ngày. Vì vậy nhịp đo hợp có thể là **theo ngày học hoặc theo tuần học**, không mặc định là DAU. Cần đối chiếu với lịch học và phân bố ngày truy cập trong data trước khi chốt.
 
 **Quan sát từ `02_app_sessions.csv`:**  
-`[Sau khi xem data, ghi số ngày có hoạt động, các ngày/giờ truy cập nổi bật, và người học thường mở màn nào. Nêu rõ đây là quan sát trên data, không phải kết luận rằng họ đã học hiệu quả.]`
+Trong `02_app_sessions.csv` (1.939 `session_started` từ 583 tài khoản, giai đoạn `2026-10-06` đến `2026-11-30`), lưu lượng tập trung vào đầu và giữa/cuối tuần làm việc (Thứ 2: 440 phiên, Thứ 3: 382 phiên, Thứ 6: 325 phiên) và giảm vào cuối tuần (Thứ 7: 163, Chủ nhật: 112); khung giờ phổ biến nhất là 8–9h sáng, 14h chiều và 22–23h tối. Số ngày hoạt động/người có trung vị = 1 ngày (p75 = 3 ngày, tối đa = 22 ngày), các màn mở nhiều nhất là `classroom` (484), `courses` (430) và `home` (358). *(Lưu ý: đây chỉ là quan sát dấu vết truy cập trên data, không tự kết luận người học đã học hiệu quả.)*
