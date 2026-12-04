@@ -157,18 +157,18 @@ Phiếu dấu vết đầy đủ của 10 cặp chọn ngẫu nhiên (seed 20) n
 
 | # | Cặp | Dài (giây) | Cộng thẳng | Gộp trùng | `video_ended` | Luật (≥ 90% gộp trùng) | Kết luận tay | Khớp? |
 |---|---|---:|---:|---:|---|---|---|---|
-| 1 | HV3FB9E8 × d03-r2-v01 | 229,2 | 1,4% | 1,4% | không | không | | |
-| 2 | HV683AD6 × d09-r2-v01 | 262,2 | 0% | 0% | không | không | | |
-| 3 | HV2FBEA3 × d02-r2-v01 | 352,7 | 100% | 100% | có | hết | | |
-| 4 | HV7F2326 × d02-r2-v01 | 352,7 | 92,1% | 68,4% | không | không | | |
-| 5 | HV470EA3 × d01-r1-v01 | 343,8 | 0% | 0% | không | không | | |
-| 6 | HV0C9965 × d03-r2-v02 | 182,4 | 219,0% | 100% | có | hết | | |
-| 7 | HVB6BD04 × d08-r1-v02 | 182,4 | 69,0% | 69,0% | có | không | | |
-| 8 | HVB1439D × d08-r1-v03 | 220,3 | 6,6% | 6,6% | **có** | không | | |
-| 9 | HV246605 × d11-r1-v02 | 151,8 | 100% | 100% | có | hết | | |
-| 10 | HV2FBEA3 × d04-r3-v03 | 162,9 | 119,3% | 100% | có | hết | | |
+| 1 | HV3FB9E8 × d03-r2-v01 | 229,2 | 1,4% | 1,4% | không | không | không: chỉ phát 0–3,3 s rồi ẩn tab | có |
+| 2 | HV683AD6 × d09-r2-v01 | 262,2 | 0% | 0% | không | không | không: chỉ có `video_opened`, không phát đoạn nào | có |
+| 3 | HV2FBEA3 × d02-r2-v01 | 352,7 | 100% | 100% | có | hết | hết: phiên 22/11 phát liền 0–352,7 s | có |
+| 4 | HV7F2326 × d02-r2-v01 | 352,7 | 92,1% | 68,4% | không | không | không: tua lại 0–193,4 s nên cộng thẳng ra 324,9 s; gộp trùng chỉ phủ 0–241,2 s | có |
+| 5 | HV470EA3 × d01-r1-v01 | 343,8 | 0% | 0% | không | không | không: chỉ có `video_opened`, không phát đoạn nào | có |
+| 6 | HV0C9965 × d03-r2-v02 | 182,4 | 219,0% | 100% | có | hết | hết: tua lùi xem lại nhiều lần, gộp trùng phủ kín 0–182,4 s | có |
+| 7 | HVB6BD04 × d08-r1-v02 | 182,4 | 69,0% | 69,0% | có | không | không: tua bỏ qua 71,8–128,4 s (56,6 s) dù có `video_ended` | có |
+| 8 | HVB1439D × d08-r1-v03 | 220,3 | 6,6% | 6,6% | **có** | không | không: tua thẳng 0 → 205,8 s, chỉ phát 14,5 s cuối | có |
+| 9 | HV246605 × d11-r1-v02 | 151,8 | 100% | 100% | có | hết | hết: phát liền 0–151,8 s | có |
+| 10 | HV2FBEA3 × d04-r3-v03 | 162,9 | 119,3% | 100% | có | hết | hết: phiên đầu phát đủ 0–162,9 s; phiên sau mở lại xem 0–31,5 s | có |
 
-**Số khớp: ___ / 10.**
+**Số khớp: 10 / 10.**
 
 Ba cặp đáng xem kỹ, vì mỗi cặp minh hoạ một ngã rẽ:
 - **Cặp 4:** cộng thẳng ra 92,1% ("hết"), nhưng gộp trùng chỉ còn 68,4%, vì người học xem lại cùng một đoạn.
@@ -176,21 +176,35 @@ Ba cặp đáng xem kỹ, vì mỗi cặp minh hoạ một ngã rẽ:
 
 ### Kiểm AI
 
-Công cụ AI dùng để đối chiếu (chế độ không lấy dữ liệu để huấn luyện), được đưa cùng các file data và hỏi đúng hai câu:
+Công cụ AI dùng để đối chiếu: Claude Opus 5.5, chạy trong Claude Code trên máy (dữ liệu không dùng để huấn luyện), mở một phiên agent mới không có ngữ cảnh gì của nhóm, chỉ được đọc thư mục `data/`, và hỏi đúng hai câu:
 
 **Câu 1:** "Bao nhiêu % người học xem hết video?"
-```
-(dán nguyên văn câu trả lời của AI)
-```
+````markdown
+**Khoảng 34% (196/584).** Trong 584 người học thật đã mở ít nhất một video, 196 người xem hết ít nhất một video.
+
+- **Cách tính "xem hết":** gộp các đoạn thực sự đã phát (cột `cac_doan_da_xem` trong `04_video_events.csv`, bỏ dòng trùng). Nếu các đoạn đó phủ từ 90% độ dài video trở lên thì tính là xem hết. Độ dài lấy từ `03_videos.csv`; 6 video thiếu độ dài thì dùng vị trí xa nhất từng được xem.
+- **Vì sao không dùng sự kiện `video_ended`:** sự kiện này bắn ra cả khi người học tua tới cuối. Có 72 lượt có `video_ended` nhưng mới xem chưa tới 50% video.
+- **Ai được tính:** bỏ tài khoản `dev`, `labcoach-k3` và 53 tài khoản có nhóm "(không ghi)". Log video chỉ có từ 06/10 đến 30/11/2026.
+- **Tách theo khóa:** AI20K là 183/499 = 36,7%. Khóa cũ (2A/2B/3A/3B) là 13/85 = 15,3%.
+- **Nếu tính theo lượt (người × video):** 2.032/4.962 cặp được xem hết, tức 41%. Chỉ 3 người xem hết mọi video họ đã mở.
+- **Lưu ý:** nếu bỏ 39 cặp có lượng đã xem lớn hơn hẳn thời gian thực trôi qua (log nghi lỗi), con số còn 189/584 = 32,4%.
+````
 
 **Câu 2:** "Bao nhiêu % người học dùng trợ giảng AI?"
-```
-(dán nguyên văn câu trả lời của AI)
-```
+````markdown
+**Khoảng 35% (205/589).** Trong 589 người học thật có hoạt động trên app từ 06/10 đến 30/11/2026, 205 người đã gửi ít nhất một tin cho trợ giảng AI.
+
+- **Cách tính "dùng trợ giảng AI":** có ít nhất 1 tin tự gửi trong `05_tutor_chat.csv` (hỏi, trả lời hoặc nhắc tên AI). Không tính `06_ai_classmate_messages.csv`, vì đó là AI tự lên tiếng chứ người học không chủ động dùng.
+- **Ai được tính:** "có hoạt động" nghĩa là có bất kỳ dòng nào trong các log app, video, chat, bạn học AI hoặc Sổ hiểu bài. Bỏ tài khoản `dev`, `labcoach-k3` và nhóm "(không ghi)".
+- **Vì sao chỉ lấy từ 06/10:** log chat có từ 16/09 nhưng log video từ 06/10 và log app từ 25/09. Tính từ trước 06/10 thì sẽ có người chỉ thấy được qua chat, làm tỷ lệ bị đội lên.
+- **Tách theo khóa:** AI20K là 192/504 = 38,1%. Khóa cũ là 13/85 = 15,3%.
+- **Nếu chỉ tính tin mà Trợ giảng Snoop trả lời:** 203/589 = 34,5%, gần như không đổi.
+- **Lưu ý:** 56 trong 205 người chỉ gửi đúng 1 tin. Nếu mẫu số là toàn bộ 2.036 tài khoản thật, kể cả người chưa từng vào app, tỷ lệ chỉ khoảng 10%.
+````
 
 | Câu hỏi | Số của AI | Số của nhóm | Chênh vì sao | Bên nào đúng hơn, theo tiêu chí nào |
 |---|---|---|---|---|
-| % người học xem hết video | | **44,2%** người hoạt động có ≥ 1 video xem hết (197/446); theo cặp người × video: 44,8% | | |
-| % người học dùng trợ giảng AI | | **39,9%** người hoạt động có ≥ 1 tin tự viết (178/446); tính cả tin bấm nút: 46,6% (208/446) | | |
+| % người học xem hết video | **34%** (196/584); theo cặp: 41% (2.032/4.962) | **44,2%** người hoạt động có ≥ 1 video xem hết (197/446); theo cặp người × video: 44,8% | Tử số gần như trùng (196 so với 197), vì AI dùng cùng luật: gộp đoạn trùng, ≥ 90%, không dùng `video_ended`. Chênh nằm ở mẫu số: AI chia cho mọi người có `video_opened` (584), trong đó **164 người mở video mà không phát đoạn nào**; nhóm chia cho 446 người có dấu vết học tập (N2). AI còn bỏ nhóm `(không ghi)`, nhóm giữ (N1). | Cùng luật "xem hết" nên tử số đúng như nhau. Nhóm đúng hơn theo tiêu chí **mẫu số chung**: mọi thẻ KPI chia cho cùng 446 người, nên so được với nhau; mẫu số của AI đổi theo từng câu (584 ở câu 1, 589 ở câu 2). Số 34% của AI vẫn đúng nếu câu hỏi là "trong những người đã bấm mở video". |
+| % người học dùng trợ giảng AI | **35%** (205/589) | **39,9%** người hoạt động có ≥ 1 tin tự viết (178/446); tính cả tin bấm nút: 46,6% (208/446) | Tử số của AI (205) tính cả tin bấm nút, nên gần với 208 của nhóm khi cũng tính tin bấm nút. Mẫu số của AI (589) là mọi người có bất kỳ dòng log nào, kể cả chỉ mở app hay mở video mà không học; nhóm chỉ tính người có dấu vết học tập. | Nhóm đúng hơn theo tiêu chí **tách tin bấm nút**: AI không tách 539 tin bấm nút khỏi tin tự viết, nên "dùng trợ giảng" của AI gồm cả người chỉ bấm nút giải thích slide. AI đúng ở chỗ nêu rõ khoảng thời gian, bỏ `dev` và không tính tin của bạn học AI. |
 
 Tiêu chí đối chiếu: mẫu số (2.115 tài khoản hay 446 người hoạt động), dùng `video_ended` hay phần đã phát, có gộp đoạn trùng không, có bỏ 539 tin bấm nút và tài khoản `dev` không, có nêu khoảng thời gian không.
