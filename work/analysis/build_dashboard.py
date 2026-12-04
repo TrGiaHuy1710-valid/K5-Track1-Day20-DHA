@@ -155,12 +155,66 @@ card_html = "\n".join(f"""
 </div>""" for c in cards)
 
 
+# ---------------------------------------------------------------- C · phân nhóm (Chặng 4)
+segC = ""
+seg_path = OUT / "segments_compare.csv"
+if seg_path.exists():
+    sg = pd.read_csv(seg_path)
+    names = [n.split("· ")[1] for n in sg.nhom]
+    cols = [S1, S2, S3]
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, 2.6))
+    for ax, (col, ttl) in zip(axes, [("video_pct_nguoi_co_1_video_het", "% người có ≥ 1 video xem hết"),
+                                      ("video_pct_cap_xem_het", "% cặp người × video xem hết"),
+                                      ("ai_pct_bam_nut_tren_tong_tin", "% tin gửi AI là tin bấm nút")]):
+        ax.bar(names, sg[col], color=cols, width=0.6)
+        for i, v in enumerate(sg[col]):
+            ax.text(i, v + 2, f"{v:.0f}%", ha="center", fontsize=9, color=TXT)
+        ax.set_title(ttl, fontsize=10, color=TXT, loc="left"); ax.set_ylim(0, 105); ax.grid(axis="x", visible=False)
+    seg_chart = svg(fig)
+    lab = pd.read_csv(ROOT / "work" / "4-pro-user-labels.csv")
+    smp = pd.read_csv(ROOT / "work" / "3-labeling" / "labels.csv")
+    smp = smp[~smp.ma_tin.isin(lab.ma_tin)]
+    lvl = {"coc_loc": "Không về bài / bị động", "ngoai_bai": "Không về bài / bị động", "bam_nut": "Không về bài / bị động",
+           "dap_ngan": "Không về bài / bị động", "tu_hoi": "Tự hỏi", "hoi_sau": "Đào sâu / nêu ý riêng", "neu_y_rieng": "Đào sâu / nêu ý riêng"}
+    levels = ["Không về bài / bị động", "Tự hỏi", "Đào sâu / nêu ý riêng"]
+    dist = pd.DataFrame({f"4 pro user ({len(lab)} tin)": lab.nhan_A.map(lvl).value_counts(normalize=True),
+                         f"Mẫu ngẫu nhiên Chặng 3 ({len(smp)} tin)": smp.nhan_A.map(lvl).value_counts(normalize=True)}).reindex(levels).fillna(0) * 100
+    fig, ax = plt.subplots(figsize=(5.6, 2.0))
+    left = [0, 0]
+    for lv, c in zip(levels, ["#84b9f3", "#338ced", "#1757ac"]):
+        vals = dist.loc[lv].values
+        ax.barh(dist.columns, vals, left=left, color=c, height=0.55, label=lv, edgecolor="white", linewidth=2)
+        for i, (l, v) in enumerate(zip(left, vals)):
+            if v >= 6:
+                ax.text(l + v / 2, i, f"{v:.0f}%", ha="center", va="center", fontsize=9, color=TXT if c == "#84b9f3" else "white")
+        left = [l + v for l, v in zip(left, vals)]
+    ax.set_xlim(0, 100); ax.invert_yaxis(); ax.grid(axis="y", visible=False)
+    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.45, -0.18))
+    depth_chart = svg(fig)
+    rows = "".join(
+        f"<tr><td><b>{r.nhom}</b></td><td>{r.so_nguoi} ({fmt(r.pct_nguoi_hoat_dong)}%)</td><td>{r['trung_vi_so_ngay*']:g}</td>"
+        f"<td>{fmt(r.video_pct_nguoi_co_1_video_het)}%</td><td>{fmt(r['ai_pct_co_tin_tu_viet*'])}%</td><td>{r['ai_tong_tra_loi_ban_ai*']}</td>"
+        f"<td>{fmt(r['so_pct_viet_trong_nguoi_tu_17_11*'])}% <span class='muted'>/ {r.so_nguoi_hd_tu_17_11}</span></td><td>{fmt(r.retention_ky1_pct)}%</td></tr>"
+        for _, r in sg.iterrows())
+    segC = f"""<div class="grid2">
+  <div class="panel"><h3>Ba nhóm theo độ đều đặn và mức chủ động</h3>
+  <div class="q">Ghé qua: ≤ 2 ngày có dấu vết. Học đều: ≥ 3 ngày. Học chủ động: ≥ 3 ngày <b>và</b> (≥ 10 tin tự viết, hoặc ≥ 3 lần trả lời bạn học AI, hoặc ≥ 3 ý trong sổ). Mẫu số: 446 người hoạt động.</div>
+  <table class="seg"><tr><th>Nhóm</th><th>Số người</th><th>Trung vị số ngày*</th><th>Có ≥ 1 video xem hết</th><th>Có tin tự viết*</th><th>Lần trả lời bạn học AI*</th><th>Viết sổ / người hoạt động từ 17/11*</th><th>Retention kỳ 1**</th></tr>{rows}</table>
+  <div class="note">* dùng để chia nhóm, không dùng để kết luận nhóm khác nhau. ** một phần vòng lặp: nhóm định nghĩa theo số ngày.</div>
+  {seg_chart}</div>
+  <div class="panel"><h3>Chủ động có sâu không? Nhãn A của tin gửi AI</h3>
+  <div class="q">Đọc toàn bộ tin của 4 pro user, so với mẫu ngẫu nhiên ở Chặng 3 (đã bỏ các tin trùng).</div>
+  {depth_chart}
+  <div class="note">13/13 tin "nêu ý riêng" của pro user là tin <b>trả lời bạn học AI</b> hỏi ngược (mẫu Chặng 3: 9/10). Nhưng chỉ 41/446 người hoạt động từng trả lời bạn học AI.</div></div>
+</div>"""
+
+
 def panel(title, q, body):
     return f'<div class="panel"><h3>{title}</h3><div class="q">{q}</div>{body}</div>'
 
 
 html = f"""<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><title>Preclass · Dashboard Chặng 2</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Preclass · Dashboard</title>
 <style>
 :root {{ --text:{TXT}; --text2:{TXT2}; --line:#e2e2e2; --bg:#f6f6f4; --surface:#ffffff; }}
 * {{ box-sizing:border-box; }}
@@ -184,6 +238,12 @@ h2 small {{ font-weight:400; color:var(--text2); font-size:13px; }}
 .panel svg {{ width:100%; height:auto; display:block; }}
 .panel svg text {{ font-family:"Segoe UI", sans-serif !important; }}
 .note {{ font-size:12.5px; color:var(--text2); margin-top:6px; }}
+.grid2 {{ display:grid; grid-template-columns:1.9fr 1fr; gap:14px; }}
+table.seg {{ border-collapse:collapse; width:100%; font-size:12.5px; margin:4px 0 6px; }}
+table.seg th, table.seg td {{ border-bottom:1px solid var(--line); padding:5px 6px; text-align:right; }}
+table.seg th:first-child, table.seg td:first-child {{ text-align:left; }}
+table.seg th {{ color:var(--text2); font-weight:600; }}
+.muted {{ color:var(--text2); }}
 .placeholder {{ background:var(--surface); border:1px dashed #b5b5b5; border-radius:8px; padding:26px; color:var(--text2); text-align:center; }}
 footer {{ margin-top:22px; font-size:12px; color:var(--text2); }}
 </style></head>
@@ -212,9 +272,9 @@ footer {{ margin-top:22px; font-size:12px; color:var(--text2); }}
 </div>
 
 <h2>C · Phân nhóm người dùng <small>— Chặng 4</small></h2>
-<div class="placeholder">Phần C sẽ được điền ở Chặng 4: các nhóm theo mức chủ động và khác biệt giữa họ ở ba tính năng.</div>
+{segC or '<div class="placeholder">Phần C sẽ được điền ở Chặng 4.</div>'}
 
-<footer>Nguồn: work/analysis/stage2.py → work/analysis/out/*.csv. Chỉ chứa số đã tổng hợp. Luật tính từng số ghi trong work/2-metrics-dashboard.md.</footer>
+<footer>Nguồn: work/analysis/stage2.py, stage4.py → work/analysis/out/*.csv; nhãn A của pro user: work/4-pro-user-labels.csv. Chỉ chứa số đã tổng hợp. Luật tính từng số ghi trong work/2-metrics-dashboard.md.</footer>
 </div></body></html>"""
 
 DASH.mkdir(parents=True, exist_ok=True)
@@ -229,5 +289,5 @@ exe = next((b for b in browsers if Path(b).exists()), None) or shutil.which("mse
 if exe:
     png = DASH / "dashboard.png"
     subprocess.run([exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={ROOT / 'work' / 'analysis' / '.chrome'}", "--force-device-scale-factor=1",
-                    f"--screenshot={png}", "--window-size=1400,1720", html_path.as_uri()], check=False, timeout=120)
+                    f"--screenshot={png}", "--window-size=1400,2190", html_path.as_uri()], check=False, timeout=120)
     print("wrote", png, png.exists())
