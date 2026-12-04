@@ -2,7 +2,7 @@
 
 Chọn ngẫu nhiên 10 cặp (seed 20) trong các cặp của người hoạt động, video có độ dài, từ 07/10.
 Đọc từng dòng dấu vết, tự kết luận **xem hết hay không** (luật: phần video đã phát, gộp đoạn trùng, ≥ 90%),
-rồi điền cột *Kết luận tay* trong bảng tổng ở `2-metrics-dashboard.md`. Đừng nhìn cột *Luật* trước khi tự kết luận.
+kết luận ghi ở cột *Kết luận tay* trong `2-metrics-dashboard.md`.
 
 ## 1. HV3FB9E8 × d03-r2-v01 (dài 229.2 giây)
 

@@ -45,3 +45,7 @@ LUẬT PHÂN XỬ BỔ SUNG (Bộ A):
 
 ĐẦU RA: Định dạng CSV gồm đúng các cột: `ma_tin,nhan_A,nhan_B,ly_do_ngan`
 ```
+
+## So với 30 tin gắn tay
+
+Prompt v1 và v2 ở trên được chạy lại trên đúng 30 tin của phiếu gắn tay bằng Claude Opus 5.5. Prompt v1 chỉ được đưa câu người học viết; prompt v2 được đưa thêm lời AI đang được trả lời và tin trước của người học. Kết quả lưu ở `model-labels-30.csv`; độ khớp tính bằng `score_hand_labels.py`.

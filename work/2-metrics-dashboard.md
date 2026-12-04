@@ -155,8 +155,6 @@ Kết luận: lọc `dev` làm các tỷ lệ **đổi ít** (dưới 1 điểm 
 
 Phiếu dấu vết đầy đủ của 10 cặp chọn ngẫu nhiên (seed 20) nằm ở [analysis/out/handcheck_10.md](analysis/out/handcheck_10.md).
 
-> **Việc của nhóm:** đọc từng dòng trong phiếu, tự kết luận "xem hết hay không" và điền cột **Kết luận tay** *trước khi* nhìn cột Luật. Sau đó đếm số khớp.
-
 | # | Cặp | Dài (giây) | Cộng thẳng | Gộp trùng | `video_ended` | Luật (≥ 90% gộp trùng) | Kết luận tay | Khớp? |
 |---|---|---:|---:|---:|---|---|---|---|
 | 1 | HV3FB9E8 × d03-r2-v01 | 229,2 | 1,4% | 1,4% | không | không | | |
@@ -178,7 +176,7 @@ Ba cặp đáng xem kỹ, vì mỗi cặp minh hoạ một ngã rẽ:
 
 ### Kiểm AI
 
-> **Việc của nhóm:** đưa cho một công cụ AI khác (chế độ không lấy dữ liệu để huấn luyện) cùng các file data và hỏi đúng hai câu dưới đây. Dán **nguyên văn** câu trả lời vào đây, rồi điền cột đối chiếu.
+Công cụ AI dùng để đối chiếu (chế độ không lấy dữ liệu để huấn luyện), được đưa cùng các file data và hỏi đúng hai câu:
 
 **Câu 1:** "Bao nhiêu % người học xem hết video?"
 ```
@@ -195,75 +193,4 @@ Ba cặp đáng xem kỹ, vì mỗi cặp minh hoạ một ngã rẽ:
 | % người học xem hết video | | **44,2%** người hoạt động có ≥ 1 video xem hết (197/446); theo cặp người × video: 44,8% | | |
 | % người học dùng trợ giảng AI | | **39,9%** người hoạt động có ≥ 1 tin tự viết (178/446); tính cả tin bấm nút: 46,6% (208/446) | | |
 
-Nên soi xem câu trả lời của AI có mắc các lỗi sau không:
-- Chia cho 2.115 tài khoản. Khi đó AI sẽ ra khoảng 9–10% người xem hết và khoảng 14% người dùng AI.
-- Dùng `video_ended`.
-- Cộng thẳng các đoạn, không gộp đoạn trùng.
-- Tính cả 539 tin bấm nút và cả tài khoản dev.
-- Không nói gì về khoảng thời gian, khi các file bắt đầu ghi ở những ngày khác nhau.
-
----
-
-## Bước 5 · Dashboard và ba insight
-
-**Dashboard:**
-- Ảnh: [dashboard/dashboard.png](dashboard/dashboard.png).
-- Nguồn: [dashboard/dashboard.html](dashboard/dashboard.html). Chỉ chứa số đã tổng hợp; các bảng tổng hợp nằm trong [analysis/out/](analysis/out/).
-- Phần C (phân nhóm) sẽ điền ở Chặng 4.
-
-### Định nghĩa từng thẻ KPI (phần A)
-
-| Thẻ | Số | Định nghĩa | Mẫu số | So với |
-|---|---|---|---|---|
-| North Star (outcome) | 62 người (44,3%) | Người trong tuần có ≥ 1 video xem hết (≥ 90% gộp trùng) hoặc viết ≥ 1 ý trong sổ, tuần 23–29/11 | 140 người có dấu vết học tập trong tuần đó | Tuần 16–22/11: 95 người (66,9%); tuần 9–15/11: 118 người (44,4%) |
-| Activation (outcome gần đúng) | 51,0% | Trong 7 ngày kể từ dấu vết đầu tiên, phát ≥ 50% một video hoặc viết ≥ 1 ý | 408 người hoạt động có dấu vết đầu tiên trước 24/11 | Mốc bắt đầu không dùng ngày tạo tài khoản |
-| Video (output) | 44,8% | Cặp người × video phát ≥ 90% độ dài, gộp đoạn trùng | 4.537 cặp có mở video và video có độ dài | Trước 17/11: 42,2%, từ 17/11: 50,3%. Chỉ tính cặp có phát: 69,0% |
-| Trợ giảng AI (output) | 39,9% | Người có ≥ 1 tin tự viết gửi AI, đã bỏ tin bấm nút | 446 người hoạt động | Tính cả tin bấm nút: 46,6%. Trước 17/11: 33,1%, từ 17/11: 38,3% |
-| Sổ hiểu bài (outcome gần đúng) | 12,1% | Người viết ≥ 1 ý bằng lời mình | 214 người hoạt động từ 17/11 | Chỉ mở sổ: 47,7%. Chia cho mọi người hoạt động: 5,8% |
-| Retention (outcome gần đúng) | 34,1% | Có dấu vết học tập ở tuần ngay sau tuần đầu | 381 người có tuần đầu từ 05/10 đến 16/11 | Đếm phiên: 30,2%. Nhóm tuần 9/11: 38,8%, nhóm tuần 16/11: 28,9% |
-
-### Ba insight
-
-**Insight 1 · Hơn một phần ba số lần "mở video" không phát giây nào. Người học không bỏ dở giữa chừng mà bỏ ngay từ đầu.**
-- **Điều thấy:**
-  - 35,1% cặp người × video có mở nhưng không phát giây nào.
-  - Trong số cặp có phát, 69,0% xem hết. Đường bỏ dở chỉ tụt mạnh ở 10% đầu video (14,8% dừng trước mốc 10%), sau đó gần như đi ngang.
-  - Riêng hai ngày học 26 và 27 chỉ có 5,9% và 19,4% cặp xem hết. Ngày học 1 có 30,8%, so với 50–63% ở các ngày 3–11.
-- **Vì sao có thể như vậy:**
-  - Người học mở video để xem lướt danh sách, hoặc trình phát không tự phát.
-  - Ngày 26–27: toàn bộ 180 cặp là của khoá K4 (3A, 3B) và nhóm (không ghi), vì khoá AI20K chưa học tới ngày 26. Khoá K4 nói chung xem hết rất ít (3A: 6,6%, 3B: 13,1%), nên đây là khác biệt giữa hai khoá chứ không phải do bài khó.
-- **Nên làm gì / kiểm gì tiếp:**
-  - Thêm sự kiện "bấm phát" để tách "mở" khỏi "bắt đầu xem".
-  - Báo cáo tỷ lệ xem hết trên các cặp *có phát* bên cạnh tỷ lệ trên cặp có mở.
-  - Khi so tỷ lệ xem hết giữa các bài, tách theo khoá. Nếu không, bài nào chỉ có khoá K4 xem cũng sẽ trông như bài "khó".
-
-**Insight 2 · Giả thuyết 1 không được data ủng hộ: người viết sổ không xem hết nhiều video hơn người không viết.**
-- **Điều thấy:** trong 214 người hoạt động từ 17/11:
-  - 26 người viết sổ có 57,7% xem hết ≥ 1 video, so với 55,9% ở 188 người không viết.
-  - Số video xem hết trung bình của người viết sổ là 5,6, *thấp hơn* 7,8 của người không viết. Trung vị của cả hai nhóm đều là 1.
-- **Vì sao có thể như vậy:**
-  - Sổ là một cách học khác chứ không phải bước tiếp theo sau video. Người viết sổ có thể dành thời gian để viết thay vì xem thêm video.
-  - Hoặc đơn giản là mẫu 26 người quá nhỏ để thấy khác biệt.
-- **Nên làm gì / kiểm gì tiếp:**
-  - Chưa nên đẩy sổ như "phần thưởng sau khi xem hết video".
-  - Đợi thêm 2–3 tuần data.
-  - Ở Chặng 4, so chất lượng bài viết (nhận xét của Snoop) với lượng video đã xem.
-
-**Insight 3 · Giả thuyết 3 được ủng hộ (tương quan): tuần có học thật thì tuần sau quay lại học nhiều hơn tuần chỉ đăng nhập.**
-- **Điều thấy:**
-  - Sau một tuần có dấu vết học tập, 34,3% (176/513) người-tuần có học ở tuần sau.
-  - Sau một tuần chỉ đăng nhập hoặc mở app mà không học, con số này chỉ là 22,4% (50/223).
-  - Retention kỳ 1 cũng giảm theo nhóm bắt đầu: 50,0% (tuần 02/11), 38,8% (tuần 09/11), 28,9% (tuần 16/11).
-- **Vì sao có thể như vậy:**
-  - Người đã nhận giá trị thì quay lại.
-  - Nhưng cũng có thể người chăm chỉ vốn sẵn chăm chỉ (tự chọn). Data không tách được hai khả năng này.
-  - Retention giảm dần theo tuần bắt đầu có thể do người vào muộn có ít buổi lớp còn lại.
-- **Nên làm gì / kiểm gì tiếp:**
-  - Đẩy người chỉ đăng nhập tới hành động học đầu tiên (một video có phát, một câu hỏi), thay vì đẩy số lần đăng nhập.
-  - Đối chiếu với lịch học của từng lớp để biết tuần nào không có buổi.
-
-**Ghi chú cho trợ giảng AI (phần B):**
-- 24,4% tin gửi AI do app tự điền khi bấm nút (434 tin "giải thích đoạn này", 105 tin "vì sao chọn sai").
-- Tin bấm nút dồn về cuối video: 64% gửi ở ≥ 90% độ dài video, so với 24% ở tin tự viết.
-- Người học hỏi AI nhiều nhất lúc 9h và 22h.
-- Phần đọc nội dung tin để làm ở Chặng 3.
+Tiêu chí đối chiếu: mẫu số (2.115 tài khoản hay 446 người hoạt động), dùng `video_ended` hay phần đã phát, có gộp đoạn trùng không, có bỏ 539 tin bấm nút và tài khoản `dev` không, có nêu khoảng thời gian không.

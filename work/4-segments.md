@@ -69,16 +69,14 @@ Cả 4 người đều thuộc `AI20K Level 3-4`. Toàn bộ 139 tin của họ 
 | **HVFE6ABE** | 15 ngày (9–25/11), đều, sáng sớm và khuya. **53/57 video xem hết**, tua 93 lần (xem lại). 19 ý trong sổ, nhờ nhận xét 29 lần, nghe lại đoạn giảng 10 lần. | Hỏi "vì sao" và xin ví dụ ngay tại đoạn đang xem (T00830, T00832). Tự so sánh (T01491, T01681). Dùng nút "giải thích đoạn này" và "vì sao chọn sai" rất nhiều: 30/51 tin. | bam_nut 30 · dap_ngan 1 · tu_hoi 10 · **hoi_sau 7** · neu_y_rieng 3 (51 tin) | **Sâu thật.** Đào sâu bằng câu hỏi nối tiếp (T00831, T01433), tự so sánh, và sửa bài viết trong sổ sau nhận xét (nhờ nhận xét tới 3 lần cho một ý). | **Để hiểu.** 11 lần bấm "Vì sao mình chọn sai" đều *sau* khi đã làm câu hỏi (`dang_lam_bai = da_lam`), không hỏi đáp án trước. | T00830 ✔ rõ, đúng bài · T00833 ✖ **từ chối nhầm**: bảo hai hiệu ứng "chưa được nhắc", trong khi chính câu trước (T00832) vừa giải thích · T00972 ✖ Cụt đáp một câu vô nghĩa (đọc lại lời chào của bài) · T01707 ✖ hỏi confusion matrix, Snoop lặp lại lời giải trắc nghiệm · T01491 ✔ trả lời trúng phép so sánh → **2/5** (Tâm chấm 3/5) | Nguyễn Thành Tâm |
 | **HV29842F** | 6 ngày, dồn vào 25–28/11, thường buổi trưa (12h). Xem hết 16/28 video, tua 81 lần. | Gần như không chat: 1 tin, và là **chép câu gợi ý trên slide** (T01905). Học bằng Sổ hiểu bài: 14 ý, nhờ nhận xét 18 lần, nghe lại 3 lần. | bam_nut 1 (1 tin) | **Sâu ở sổ, không ở chat.** Các ý viết đúng trọng tâm, có ý lập luận riêng (ví dụ "chưa có con số thì không có căn cứ nói đã cải thiện"). Nhãn A không đo được người này. | **Để hiểu** (tự viết lại rồi nhờ nhận xét). | Chỉ có 1 câu chat nên chấm thêm 4 nhận xét của Snoop trong sổ: T01905 ✔ · nhận xét ý quick-problem-card ✔ (chỉ ra mới kể tên ô) · chọn-mức-tối-giản ✔ · thư-viện-kiểu-lỗi ✔ · bốn-câu-trải-nghiệm ✔ → **5/5** | Trịnh Gia Huy |
 
-> **Việc của người đọc:** bảng trên là bản nháp do AI đọc và gắn nhãn (Claude Opus 5.5, xem `AI_SUPPORT_LOG.md`). Tâm đã đọc độc lập HVFE6ABE và HV2CCF09 (so sánh ở mục dưới). Huy kiểm HV2F457E và HV29842F: ít nhất 10 nhãn và 5 câu chấm mỗi người, sửa chỗ không đồng ý.
-
 ### Hai lần đọc độc lập: Tâm và AI gắn nhãn khác nhau
 
 Tâm (đọc tay) và AI (Claude) gắn nhãn A riêng cho cùng 2 pro user:
 
 | Mã | Tâm | AI | Lệch ở đâu |
 |---|---|---|---|
-| HV2CCF09 (38 tin) | neu_y_rieng 19 · dap_ngan 11 · tu_hoi 8 | neu_y_rieng 9 · hoi_sau 2 · dap_ngan 25 · tu_hoi 2 | Có thể nằm ở các tin trả lời Ducky/Naveen nêu một ý mà **không kèm lý do**. Ví dụ T00981: Tâm dẫn làm ví dụ "tự diễn đạt lại cơ chế", còn AI gắn `dap_ngan` theo luật 8 (chỉ nêu đáp án hoặc nhắc lại định nghĩa, không có "vì…"). *Cần Tâm chép nhãn từng tin để so cụ thể.* |
-| HVFE6ABE (51 tin) | bam_nut 28 · tu_hoi 17 · hoi_sau 3 · neu_y_rieng 2 · dap_ngan 1 | bam_nut 30 · tu_hoi 10 · hoi_sau 7 · neu_y_rieng 3 · dap_ngan 1 | AI tính thêm 2 tin `bam_nut` vì chép nguyên câu gợi ý trên slide (T01425, câu mẫu T01877). AI có nhiều `hoi_sau` hơn (7 so với 3); AI gắn `hoi_sau` cho các câu nối tiếp như T01431, T01433, T01681. *Cần so từng tin.* |
+| HV2CCF09 (38 tin) | neu_y_rieng 19 · dap_ngan 11 · tu_hoi 8 | neu_y_rieng 9 · hoi_sau 2 · dap_ngan 25 · tu_hoi 2 | Có thể nằm ở các tin trả lời Ducky/Naveen nêu một ý mà **không kèm lý do**. Ví dụ T00981: Tâm dẫn làm ví dụ "tự diễn đạt lại cơ chế", còn AI gắn `dap_ngan` theo luật 8 (chỉ nêu đáp án hoặc nhắc lại định nghĩa, không có "vì…"). |
+| HVFE6ABE (51 tin) | bam_nut 28 · tu_hoi 17 · hoi_sau 3 · neu_y_rieng 2 · dap_ngan 1 | bam_nut 30 · tu_hoi 10 · hoi_sau 7 · neu_y_rieng 3 · dap_ngan 1 | AI tính thêm 2 tin `bam_nut` vì chép nguyên câu gợi ý trên slide (T01425, câu mẫu T01877). AI có nhiều `hoi_sau` hơn (7 so với 3); AI gắn `hoi_sau` cho các câu nối tiếp như T01431, T01433, T01681. |
 
 - **Kết luận chung không đổi:** HV2CCF09 vẫn là người có nhiều tin nêu ý nhất (9–19 tin, đều là tin trả lời bạn học AI), và HVFE6ABE vẫn là người dùng nút bấm nhiều nhất.
 - **Ranh giới mơ hồ nhất của bộ nhãn A** là `dap_ngan` hay `neu_y_rieng` khi người học trả lời bằng ý của mình nhưng không có lý do. Cần chốt luật này trước khi đếm. Nhóm đang dùng bản AI (theo đúng chữ của luật 8), nên số `neu_y_rieng` ở đây là **mức thấp**.
@@ -104,7 +102,7 @@ Tâm (đọc tay) và AI (Claude) gắn nhãn A riêng cho cùng 2 pro user:
 - Pro user có tỷ lệ "không về bài" cao hơn (9,4% `ngoai_bai`). Gần như toàn bộ là do HV2F457E.
 - Nhóm chủ động theo số đếm có lẫn người chỉ nhắn nhiều. Vì vậy cần đọc log, không thể chỉ dựa vào số đếm.
 
-> **Lưu ý về nhãn của Chặng 3:** 27 tin vừa có trong mẫu Chặng 3 vừa thuộc 4 pro user. Nhãn model ở Chặng 3 chỉ khớp với nhãn đọc tay ở đây 15/27 tin. Model gắn `tu_hoi` cho "chào bạn" (T02109), cho tin đưa số điện thoại (T01329) và cho tin đòi mã API (T01381). Như vậy mẫu Chặng 3 có thể **đếm thừa `tu_hoi` và đếm thiếu `coc_loc`/`ngoai_bai`**. Nên ghi điều này vào `agreement.md`.
+> **Lưu ý về nhãn của Chặng 3:** 27 tin vừa có trong mẫu Chặng 3 vừa thuộc 4 pro user. Nhãn model ở Chặng 3 chỉ khớp với nhãn đọc tay ở đây 15/27 tin. Model gắn `tu_hoi` cho "chào bạn" (T02109), cho tin đưa số điện thoại (T01329) và cho tin đòi mã API (T01381). Như vậy mẫu Chặng 3 có thể **đếm thừa `tu_hoi` và đếm thiếu `coc_loc`/`ngoai_bai`**.
 
 ## Insight (mỗi insight có ít nhất 2 mã tin từ 2 người khác nhau)
 

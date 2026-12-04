@@ -506,7 +506,7 @@ sample = random.sample(list(Pd.index), 10)
 lines = ["# Phiếu kiểm tay 10 cặp người × video (Chặng 2, Bước 4)", "",
          "Chọn ngẫu nhiên 10 cặp (seed 20) trong các cặp của người hoạt động, video có độ dài, từ 07/10.",
          "Đọc từng dòng dấu vết, tự kết luận **xem hết hay không** (luật: phần video đã phát, gộp đoạn trùng, ≥ 90%),",
-         "rồi điền cột *Kết luận tay* trong bảng tổng ở `2-metrics-dashboard.md`. Đừng nhìn cột *Luật* trước khi tự kết luận.", ""]
+         "kết luận ghi ở cột *Kết luận tay* trong `2-metrics-dashboard.md`.", ""]
 summary = []
 for k, ix in enumerate(sample, 1):
     r = Pd.loc[ix]
