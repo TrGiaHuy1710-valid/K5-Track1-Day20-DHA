@@ -2,3 +2,8 @@
 __pycache__/
 .ipynb_checkpoints/
 *.zip
+
+# Chặng 2: file sinh ra khi chạy script
+work/analysis/.chrome/
+work/analysis/out/pairs_person_video.csv
+work/analysis/out/run_log.txt

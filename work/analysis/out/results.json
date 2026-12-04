@@ -1,0 +1,363 @@
+{
+ "chat_total": 2213,
+ "chat_button": 539,
+ "chat_button_pct": 24.4,
+ "chat_button_explain": 434,
+ "chat_button_wrong": 105,
+ "accounts_total": 2115,
+ "groups": {
+  "AI20K Level 3-4": 721,
+  "AI20K Level 2": 362,
+  "3A": 329,
+  "3B": 328,
+  "2B": 148,
+  "2A": 148,
+  "(không ghi)": 53,
+  "labcoach-k3": 21,
+  "dev": 5
+ },
+ "accounts_with_any_trace": 686,
+ "accounts_no_trace": 1429,
+ "group_active_any": {
+  "2B": 1,
+  "3B": 61,
+  "2A": 0,
+  "3A": 108,
+  "labcoach-k3": 0,
+  "dev": 3,
+  "(không ghi)": 9,
+  "AI20K Level 3-4": 487,
+  "AI20K Level 2": 17
+ },
+ "chat_by_group": {
+  "(không ghi)": 30,
+  "3A": 385,
+  "3B": 77,
+  "AI20K Level 2": 2,
+  "AI20K Level 3-4": 1585,
+  "dev": 134
+ },
+ "chat_users_by_group": {
+  "(không ghi)": 6,
+  "3A": 78,
+  "3B": 21,
+  "AI20K Level 2": 1,
+  "AI20K Level 3-4": 191,
+  "dev": 2
+ },
+ "dev_chat_share_pct": 6.1,
+ "dev_first_chat": {
+  "ma_tin": "T00001",
+  "nhom_lop": "dev",
+  "thoi_diem_vn": "2026-09-16 00:35:57"
+ },
+ "video_events_by_group": {
+  "(không ghi)": 191,
+  "3A": 1107,
+  "3B": 1112,
+  "AI20K Level 2": 338,
+  "AI20K Level 3-4": 43647,
+  "dev": 1278
+ },
+ "N1A_active": 446,
+ "N1A_pairs": 4537,
+ "N1A_pair_done_pct": 44.8,
+ "N1A_learners_done1_pct": 44.2,
+ "N1A_chat_self_users_pct": 39.9,
+ "N1A_chat_msgs": 1656,
+ "N1A_nb_writers_pct": 12.6,
+ "N1B_active": 441,
+ "N1B_pairs": 4519,
+ "N1B_pair_done_pct": 45.0,
+ "N1B_learners_done1_pct": 44.4,
+ "N1B_chat_self_users_pct": 39.7,
+ "N1B_chat_msgs": 1636,
+ "N1B_nb_writers_pct": 11.8,
+ "N1none_active": 449,
+ "N1none_pairs": 4616,
+ "N1none_pair_done_pct": 44.2,
+ "N1none_learners_done1_pct": 44.3,
+ "N1none_chat_self_users_pct": 40.1,
+ "N1none_chat_msgs": 1729,
+ "N1none_nb_writers_pct": 13.0,
+ "N2A_any_trace_all_time": 683,
+ "N2B_learning_in_window": 446,
+ "N2_any_trace_in_window": 595,
+ "N2_chat_users_before_window": 95,
+ "N2_chat_users_before_window_not_later": 80,
+ "N2_chat_users_no_session": 75,
+ "N2_chat_users": 297,
+ "N2_login_only_in_window": 149,
+ "N2A_chat_self_pct": 39.1,
+ "N2B_chat_self_pct": 39.9,
+ "active_by_group": {
+  "AI20K Level 3-4": 378,
+  "3A": 31,
+  "3B": 23,
+  "AI20K Level 2": 9,
+  "(không ghi)": 5
+ },
+ "pairs_total": 4566,
+ "pairs_no_duration": 29,
+ "videos_no_duration": 6,
+ "pairs_with_duration": 4537,
+ "N3_pair_ended_pct": 43.7,
+ "N3_pair_union_80_pct": 46.2,
+ "N3_pair_union_90_pct": 44.8,
+ "N3_pair_union_95_pct": 43.1,
+ "N3_pair_raw_90_pct": 46.1,
+ "N3_pairs_raw_over_100": 947,
+ "N3_pairs_raw_over_100_pct": 20.9,
+ "N3_max_raw_cov": 7.8,
+ "N3_ended_pairs": 1981,
+ "N3_ended_but_union_lt50": 63,
+ "N3_ended_but_union_lt90": 100,
+ "N3_ended_but_union_lt90_pct": 5.0,
+ "N3_ended_lt90_with_seek_to_end": 32,
+ "N3_union90_without_ended": 152,
+ "N3_agree_ended_vs_union90_pct": 94.4,
+ "N3_opens": 9046,
+ "N3_open_union90_pct": 23.8,
+ "N3_open_ended_pct": 24.6,
+ "N3_open_zero_play_pct": 57.1,
+ "N3_learner_done1_pct": 44.2,
+ "N3_learner_ended1_pct": 47.5,
+ "N3_video_learners": 445,
+ "N3_learner_done1_of_video_learners_pct": 44.3,
+ "N4_openers": 115,
+ "N4_writers": 26,
+ "N4_rewriters": 15,
+ "N4_active_total": 446,
+ "N4_active_since_launch": 214,
+ "N4_accounts": 2089,
+ "N4_open_of_accounts_pct": 5.5,
+ "N4_open_of_active_pct": 23.8,
+ "N4_open_of_since_pct": 47.7,
+ "N4_write_of_accounts_pct": 1.2,
+ "N4_write_of_active_pct": 5.8,
+ "N4_write_of_since_pct": 12.1,
+ "N4_open_not_write": 89,
+ "N4_entries": 102,
+ "N4_writers_by_group": {
+  "AI20K Level 3-4": 25,
+  "(không ghi)": 1
+ },
+ "N4_since_by_group": {
+  "AI20K Level 3-4": 210,
+  "(không ghi)": 2,
+  "3A": 1,
+  "AI20K Level 2": 1
+ },
+ "N5_median_active_days": 2.0,
+ "N5_median_sessions": 2.0,
+ "N5_users_learning_but_0_session": 11,
+ "N5_users_days_gt_sessions": 79,
+ "N5_learning_days": 1064,
+ "N5_learning_days_without_session_pct": 31.9,
+ "weeks": [
+  "2026-10-05",
+  "2026-10-12",
+  "2026-10-19",
+  "2026-10-26",
+  "2026-11-02",
+  "2026-11-09",
+  "2026-11-16",
+  "2026-11-23",
+  "2026-11-30"
+ ],
+ "N5B_W1_retention_learning_pct": 34.1,
+ "N5A_W1_retention_session_pct": 30.2,
+ "N5_W1_cohort_n": 381,
+ "N5_weeks_excluded": [
+  "2026-11-23",
+  "2026-11-30"
+ ],
+ "activation_eligible": 408,
+ "activation_hit": 208,
+ "activation_pct": 51.0,
+ "activation_users_with_classroom_view": 184,
+ "M3_chat_users_any_pct": 46.6,
+ "M3_chat_users_self_pct": 39.9,
+ "M3_chat_users_any": 208,
+ "M3_chat_users_self": 178,
+ "M3_msgs_window": 1656,
+ "M3_msgs_window_self": 1130,
+ "M4_users_ask_while_doing": 81,
+ "M4_users_reask": 13,
+ "M4_reask_pct": 16.0,
+ "M4_rows_with_lan": 219,
+ "north_star_weekly": [
+  {
+   "week": "2026-10-05",
+   "active_learning": 2,
+   "prepared": 0,
+   "pct": 0.0
+  },
+  {
+   "week": "2026-10-12",
+   "active_learning": 52,
+   "prepared": 11,
+   "pct": 21.2
+  },
+  {
+   "week": "2026-10-19",
+   "active_learning": 4,
+   "prepared": 2,
+   "pct": 50.0
+  },
+  {
+   "week": "2026-10-26",
+   "active_learning": 4,
+   "prepared": 1,
+   "pct": 25.0
+  },
+  {
+   "week": "2026-11-02",
+   "active_learning": 43,
+   "prepared": 17,
+   "pct": 39.5
+  },
+  {
+   "week": "2026-11-09",
+   "active_learning": 266,
+   "prepared": 118,
+   "pct": 44.4
+  },
+  {
+   "week": "2026-11-16",
+   "active_learning": 142,
+   "prepared": 95,
+   "pct": 66.9
+  },
+  {
+   "week": "2026-11-23",
+   "active_learning": 140,
+   "prepared": 62,
+   "pct": 44.3
+  },
+  {
+   "week": "2026-11-30",
+   "active_learning": 14,
+   "prepared": 3,
+   "pct": 21.4
+  }
+ ],
+ "period_before": {
+  "active": 357,
+  "pairs": 3061,
+  "done_pct": 42.2,
+  "learner_done_pct": 47.1,
+  "chat_self_pct": 33.1
+ },
+ "period_after": {
+  "active": 214,
+  "pairs": 1476,
+  "done_pct": 50.3,
+  "learner_done_pct": 43.0,
+  "chat_self_pct": 38.3
+ },
+ "by_cohort": {
+  "AI20K Level 3-4": {
+   "active": 378,
+   "pairs": 4208,
+   "done_pct": 47.6
+  },
+  "3A": {
+   "active": 31,
+   "pairs": 166,
+   "done_pct": 6.6
+  },
+  "3B": {
+   "active": 23,
+   "pairs": 107,
+   "done_pct": 13.1
+  },
+  "AI20K Level 2": {
+   "active": 9,
+   "pairs": 38,
+   "done_pct": 5.3
+  },
+  "(không ghi)": {
+   "active": 5,
+   "pairs": 18,
+   "done_pct": 5.6
+  }
+ },
+ "H1_writers_n": 26,
+ "H1_nonwriters_n": 188,
+ "H1_writers_median_done": 1.0,
+ "H1_nonwriters_median_done": 1.0,
+ "H1_writers_mean_done": 5.6,
+ "H1_nonwriters_mean_done": 7.8,
+ "H1_writers_any_done_pct": 57.7,
+ "H1_nonwriters_any_done_pct": 55.9,
+ "H3": [
+  {
+   "kind": "learn",
+   "size": 513,
+   "sum": 176,
+   "pct": 34.3
+  },
+  {
+   "kind": "login_only",
+   "size": 223,
+   "sum": 50,
+   "pct": 22.4
+  }
+ ],
+ "drop_at": {
+  "0": 61.4,
+  "5": 56.9,
+  "10": 55.3,
+  "25": 52.6,
+  "50": 49.9,
+  "75": 48.2,
+  "90": 47.0,
+  "100": 43.6
+ },
+ "pairs_played": 2945,
+ "pairs_played_pct": 64.9,
+ "drop_at_played": {
+  "0": 94.6,
+  "5": 87.6,
+  "10": 85.2,
+  "25": 81.0,
+  "50": 76.9,
+  "75": 74.3,
+  "90": 72.4,
+  "100": 67.1
+ },
+ "done_of_played_pct": 69.0,
+ "chat_rows_video_code_in_catalog": 1699,
+ "chat_rows_with_video": 2200,
+ "chat_rows_video_code_in_catalog_pct": 77.2,
+ "chat_top_videos": {
+  "d01-r1-v02": 170,
+  "d01-r1-v01": 144,
+  "d01-r1-v05": 101,
+  "d02-r2-v01": 73,
+  "d04-r3-v01": 52
+ },
+ "chat_top1_share_pct": 10.3,
+ "chat_hour_peak": {
+  "9": 199,
+  "22": 146,
+  "10": 134
+ },
+ "chat_kenh_window": {
+  "video_question": 1484,
+  "video_discussion_reply": 168,
+  "session_question": 4
+ },
+ "chat_self_share_window_pct": 68.2,
+ "chat_reply_share_window_pct": 10.1,
+ "N4_funnel": {
+  "active_since": 214,
+  "open": 102,
+  "write": 26,
+  "rewrite": 15
+ },
+ "N4_listen_again_users": 20,
+ "N4_review_cards_shown": 7,
+ "N4_review_cards_clicked": 1
+}

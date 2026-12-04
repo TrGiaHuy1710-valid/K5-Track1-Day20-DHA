@@ -1,0 +1,11 @@
+stt,ma_hv,video,dur,raw_pct,union_pct,ended,rule
+1,HV3FB9E8,d03-r2-v01,229.2,1.4,1.4,False,False
+2,HV683AD6,d09-r2-v01,262.2,0.0,0.0,False,False
+3,HV2FBEA3,d02-r2-v01,352.7,100.0,100.0,True,True
+4,HV7F2326,d02-r2-v01,352.7,92.1,68.4,False,False
+5,HV470EA3,d01-r1-v01,343.8,0.0,0.0,False,False
+6,HV0C9965,d03-r2-v02,182.4,219.0,100.0,True,True
+7,HVB6BD04,d08-r1-v02,182.4,69.0,69.0,True,False
+8,HVB1439D,d08-r1-v03,220.3,6.6,6.6,True,False
+9,HV246605,d11-r1-v02,151.8,100.0,100.0,True,True
+10,HV2FBEA3,d04-r3-v03,162.9,119.3,100.0,True,True
