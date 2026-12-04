@@ -12,7 +12,7 @@ Chặng 1–2 do Vũ Đức Anh và Trịnh Gia Huy làm. Từ Chặng 3 trở �
 
 | Phần | Người làm chính | Người soát |
 |---|---|---|
-| Chặng 1 · Hiểu sản phẩm | Vũ Đức Anh, Trịnh Gia Huy (mỗi người tự dùng thử) | Vũ Đức Anh, Trịnh Gia Huy |
+| Chặng 1 · Hiểu sản phẩm | Vũ Đức Anh, Trịnh Gia Huy, Nguyễn Thành Tâm (mỗi người tự dùng thử) | Vũ Đức Anh, Trịnh Gia Huy, Nguyễn Thành Tâm |
 | Chặng 2 · Bộ metric | Vũ Đức Anh | Trịnh Gia Huy |
 | Chặng 2 · Tính từ data, ngã rẽ | Vũ Đức Anh | Trịnh Gia Huy |
 | Chặng 2 · Dashboard | Vũ Đức Anh | Trịnh Gia Huy |
